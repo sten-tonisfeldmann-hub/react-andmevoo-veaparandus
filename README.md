@@ -83,3 +83,16 @@ Rakendus on meelega vigane. Kõik vead ei pruugi olla ühes failis ning mõned v
 - Fail: `src/App.jsx`
 - Probleem: `App` komponent võttis korraga vastu nii Provider'i korralduse kui kogu rakenduse oleku ja JSX-i. See segas Provider'i ülesannet rakenduse oleku ja kasutajaliidese komponentidega.
 - Parandus: `App` on nüüd väike juurkomponent, mis ümbritseb `AppContent` komponenti `FavoritesProvider`iga. `AppContent` hoiab rakenduse olekut ja renderdab kasutajaliidese. Provider'i ulatus on selgelt kogu rakenduse sisu kohal ning komponentide vastutusalad on eraldatud.
+
+### 5. Kontroll ja selgitus
+
+- Fail: `src/App.jsx`
+- Probleem: Ainult lemmikute vaade filtreeris kursused tingimusega `course => false`, mistõttu eemaldati alati kõik kursused.
+- Parandus: `AppContent` loeb `FavoritesContext` kaudu `favorites` nimekirja ning näitab ainult neid `visibleCourses` kursusi, mille ID on selles nimekirjas. Otsingu- ja kategooriafiltrid jäävad samal ajal kehtima.
+- Kontrollitud olukorrad:
+  1. Otsing `"React"` näitas ainult kursust `Reacti alused`.
+  2. Kategooria `Programmeerimine` koos otsinguga `"Java"` näitas ainult kursust `JavaScripti praktiline kursus`.
+  3. Kahe kursuse lisamine lemmikutesse muutis päises lemmikute arvu `0 -> 2`.
+  4. Ühe kursuse eemaldamine muutis arvu `2 -> 1`.
+  5. Ainult lemmikute vaade näitab pärast parandust ainult jäädud lemmikkursust.
+  6. Päise lemmikute arv muutus kõigis stsenaariumides õigesti.

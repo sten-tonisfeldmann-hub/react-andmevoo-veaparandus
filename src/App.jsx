@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import Header from "./components/Header";
 import CourseList from "./components/CourseList";
-import { FavoritesProvider } from "./context/FavoritesContext";
+import { FavoritesContext, FavoritesProvider } from "./context/FavoritesContext";
 import { courses } from "./data";
 
 export default function App() {
@@ -12,12 +12,16 @@ function AppContent() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("Kõik");
   const [showFavorites, setShowFavorites] = useState(false);
+  const { favorites } = useContext(FavoritesContext);
 
   const visibleCourses = courses.filter(course => {
     const matchesSearch = course.title.toLowerCase().includes(search.toLowerCase());
     const matchesCategory = category === "Kõik" || course.category === category;
     return matchesSearch && matchesCategory;
   });
+  const displayedCourses = showFavorites
+    ? visibleCourses.filter(course => favorites.includes(course.id))
+    : visibleCourses;
 
   return <div className="app">
     <Header />
@@ -38,7 +42,7 @@ function AppContent() {
           {showFavorites ? "Kõik kursused" : "Ainult lemmikud"}
         </button>
       </section>
-      <CourseList courses={showFavorites ? visibleCourses.filter(course => false) : visibleCourses} />
+      <CourseList courses={displayedCourses} />
     </main>
     <footer className="footer">ÕPIKESKUS · Koolituste kataloogi õppematerjal</footer>
   </div>;
