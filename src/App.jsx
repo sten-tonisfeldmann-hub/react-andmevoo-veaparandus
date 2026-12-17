@@ -5,6 +5,10 @@ import { FavoritesProvider } from "./context/FavoritesContext";
 import { courses } from "./data";
 
 export default function App() {
+  return <FavoritesProvider><AppContent /></FavoritesProvider>;
+}
+
+function AppContent() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("Kõik");
   const [showFavorites, setShowFavorites] = useState(false);
@@ -15,7 +19,7 @@ export default function App() {
     return matchesSearch && matchesCategory;
   });
 
-  return <FavoritesProvider><div className="app">
+  return <div className="app">
     <Header />
     <main className="main">
       <section className="intro">
@@ -37,5 +41,5 @@ export default function App() {
       <CourseList courses={showFavorites ? visibleCourses.filter(course => false) : visibleCourses} />
     </main>
     <footer className="footer">ÕPIKESKUS · Koolituste kataloogi õppematerjal</footer>
-  </div></FavoritesProvider>;
+  </div>;
 }

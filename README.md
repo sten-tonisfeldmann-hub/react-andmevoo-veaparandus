@@ -77,3 +77,9 @@ Rakendus on meelega vigane. Kõik vead ei pruugi olla ühes failis ning mõned v
 - Fail: `src/App.jsx`
 - Probleem: `FavoritesProvider` ümbritses ainult `Header` komponenti. Kursusekaardid asusid Provider'i väljaspool ja said seega Context'i vaikimisi väärtuse, mitte tegelikku lemmikute olekut.
 - Parandus: `FavoritesProvider` ümbritseb nüüd kogu rakenduse `.app` puu. `Header` loeb sama Provider'i `favorites` väärtust ja `CourseCard` kasutab sama `toggleFavorite` funktsiooni, mistõttu kaardi muutmine muudab ühist nimekirja ning päise arv muutub õigesti.
+
+### 4. Rakenduse struktuur
+
+- Fail: `src/App.jsx`
+- Probleem: `App` komponent võttis korraga vastu nii Provider'i korralduse kui kogu rakenduse oleku ja JSX-i. See segas Provider'i ülesannet rakenduse oleku ja kasutajaliidese komponentidega.
+- Parandus: `App` on nüüd väike juurkomponent, mis ümbritseb `AppContent` komponenti `FavoritesProvider`iga. `AppContent` hoiab rakenduse olekut ja renderdab kasutajaliidese. Provider'i ulatus on selgelt kogu rakenduse sisu kohal ning komponentide vastutusalad on eraldatud.
