@@ -57,3 +57,11 @@ Esita parandatud projekt, kus README.md failis asub põhjalik selgitus iga leitu
 Ole valmis näitama koodis props'ide liikumist, oleku loomist ja muutmist ning Context'i Provider'i ja kasutamist.
 
 Rakendus on meelega vigane. Kõik vead ei pruugi olla ühes failis ning mõned vead mõjutavad teineteist. Kontrolli rakendust pärast iga parandust uuesti.
+
+## Vead
+
+### 1. Kursusekaart
+
+- Fail: `src/components/CourseList.jsx`
+- Probleem: `CourseList` edastas propidena nimel `courseName` ning kestusel `duration`, kuid `CourseCard` ootas prope `name` ja `length`.
+- Parandus: Muutsin `CourseList` propide nimed `CourseCard`i laadseks: `name={course.title}` ja `length={course.duration}`.
