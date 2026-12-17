@@ -65,3 +65,9 @@ Rakendus on meelega vigane. Kõik vead ei pruugi olla ühes failis ning mõned v
 - Fail: `src/components/CourseList.jsx`
 - Probleem: `CourseList` edastas propidena nimel `courseName` ning kestusel `duration`, kuid `CourseCard` ootas prope `name` ja `length`.
 - Parandus: Muutsin `CourseList` propide nimed `CourseCard`i laadseks: `name={course.title}` ja `length={course.duration}`.
+
+### 2. Filtreerimine
+
+- Fail: `src/App.jsx`
+- Probleem: Otsinguvälja `onChange` sündmus muutis `setCategory` abil kategooria olekut, mitte otsingu `search` olekut.
+- Parandus: Otsinguvälja sündmus kutsub nüüd välja `setSearch(event.target.value)`. Nime- ja kategooriafiltri tingimused kombineeritakse juba `visibleCourses` arvutuses operaatoriga `&&`, nii et mõlemad filtrid rakenduvad korraga.
