@@ -15,8 +15,8 @@ export default function App() {
     return matchesSearch && matchesCategory;
   });
 
-  return <div className="app">
-    <FavoritesProvider><Header /></FavoritesProvider>
+  return <FavoritesProvider><div className="app">
+    <Header />
     <main className="main">
       <section className="intro">
         <p className="eyebrow">ÕPIKESKUSE KOOLITUSED</p>
@@ -37,5 +37,5 @@ export default function App() {
       <CourseList courses={showFavorites ? visibleCourses.filter(course => false) : visibleCourses} />
     </main>
     <footer className="footer">ÕPIKESKUS · Koolituste kataloogi õppematerjal</footer>
-  </div>;
+  </div></FavoritesProvider>;
 }

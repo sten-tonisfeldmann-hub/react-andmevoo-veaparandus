@@ -71,3 +71,9 @@ Rakendus on meelega vigane. Kõik vead ei pruugi olla ühes failis ning mõned v
 - Fail: `src/App.jsx`
 - Probleem: Otsinguvälja `onChange` sündmus muutis `setCategory` abil kategooria olekut, mitte otsingu `search` olekut.
 - Parandus: Otsinguvälja sündmus kutsub nüüd välja `setSearch(event.target.value)`. Nime- ja kategooriafiltri tingimused kombineeritakse juba `visibleCourses` arvutuses operaatoriga `&&`, nii et mõlemad filtrid rakenduvad korraga.
+
+### 3. Lemmikud
+
+- Fail: `src/App.jsx`
+- Probleem: `FavoritesProvider` ümbritses ainult `Header` komponenti. Kursusekaardid asusid Provider'i väljaspool ja said seega Context'i vaikimisi väärtuse, mitte tegelikku lemmikute olekut.
+- Parandus: `FavoritesProvider` ümbritseb nüüd kogu rakenduse `.app` puu. `Header` loeb sama Provider'i `favorites` väärtust ja `CourseCard` kasutab sama `toggleFavorite` funktsiooni, mistõttu kaardi muutmine muudab ühist nimekirja ning päise arv muutub õigesti.
